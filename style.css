@@ -1,0 +1,65 @@
+:root { --lime: #cef739; --card: #171719; --inner: #202022; --line: #2b2b2e; --muted: #9a9aa0; --up: #3ddc3d; --down: #ff4d4d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0b0b0c; color: #fff; font: 13px 'JetBrains Mono', monospace; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+small { color: var(--muted); }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; }
+header b { font-size: 15px; white-space: nowrap; }
+header i { display: inline-block; width: 20px; text-align: center; background: var(--lime); color: #000; border-radius: 5px; margin-right: 6px; }
+header small { overflow: hidden; white-space: nowrap; }
+
+.ticker { display: flex; border-block: 1px solid var(--line); }
+.live { background: var(--lime); color: #000; font-weight: 700; padding: 8px 12px; white-space: nowrap; z-index: 1; }
+.track { overflow: hidden; }
+#ticker { display: flex; width: max-content; animation: scroll 35s linear infinite; }
+#ticker span { padding: 8px 14px; border-right: 1px solid var(--line); white-space: nowrap; }
+#ticker:hover { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+main { max-width: 770px; margin: auto; padding: 36px 14px; }
+h1 { font-size: 18px; font-weight: 400; margin-bottom: 18px; }
+.converter { background: var(--card); border-radius: 14px; }
+.fields { display: flex; align-items: center; gap: 16px; padding: 14px; }
+.field, #swap, .cur, #stats > div, #ranges, .chart, .row { background: var(--inner); border: 1px solid var(--line); border-radius: 9px; }
+.field { flex: 1; min-width: 0; padding: 14px; color: var(--muted); }
+.field > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; }
+.field input, output { width: 100%; min-width: 0; color: #fff; font-size: 30px; font-weight: 700; outline: 0; cursor: text; }
+output { color: var(--lime); overflow: hidden; }
+.cur { display: flex; align-items: center; gap: 6px; padding: 6px 8px; color: #fff; }
+.cur img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+select option { background: var(--inner); }
+#swap { width: 36px; height: 36px; flex: none; font-size: 18px; }
+
+.converter footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; border-top: 1px dashed var(--line); }
+.btn { border: 1px solid var(--lime); border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; }
+.btn.on { background: var(--lime); color: #000; }
+
+nav { display: flex; margin: 22px 0 14px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav button { padding: 10px 12px; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav button.active { border-color: var(--lime); }
+em { font-style: normal; font-size: 10px; color: var(--lime); background: #2f3a10; border-radius: 9px; padding: 1px 5px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+#stats { display: flex; gap: 10px; }
+#stats > div { min-width: 100px; padding: 10px 14px; }
+#stats b { display: block; font-size: 15px; font-weight: 400; margin-top: 8px; }
+#ranges { display: flex; padding: 3px; }
+#ranges button { padding: 5px 10px; border-radius: 6px; color: var(--muted); }
+#ranges button.active { background: #38383b; color: #fff; }
+.chart { background: var(--card); padding: 14px; }
+.head { display: flex; justify-content: space-between; margin-bottom: 12px; }
+#graph svg { display: block; width: 100%; font-size: 10px; fill: var(--muted); }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+.row button { color: var(--muted); padding: 0 4px; }
+
+@media (max-width: 600px) {
+  .fields { flex-direction: column; }
+  .field { width: 100%; flex: none; }
+  #swap { transform: rotate(90deg); }
+  .converter footer { justify-content: center; }
+  #stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+}
