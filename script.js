@@ -34,7 +34,6 @@ async function init() {
   $('ranges').innerHTML = Object.keys(RANGES).map(r => `<button data-range="${r}">${r}</button>`).join('');
 
   try {
-    // Son 10 günün USD məzənnələri: hazırkı kurs və ticker üçün
     const rows = await get({ base: 'USD', quotes: CODES.join(','), from: daysAgo(10) });
     const days = {};
     rows.forEach(r => (days[r.date] ??= { USD: 1 })[r.quote] = r.rate);
@@ -43,7 +42,7 @@ async function init() {
     renderTicker(previous);
     update();
   } catch {
-    $('rate').textContent = 'Məzənnələri yükləmək mümkün olmadı. Səhifəni yeniləyin.';
+    $('rate').textContent = 'Installing the currency failed. Try again.';
   }
 }
 
@@ -53,10 +52,9 @@ function renderTicker(previous) {
     const now = cross(a, b), change = (now / cross(a, b, previous) - 1) * 100 || 0;
     return `<span>${p} <b>${fmt(now)}</b> <span class="${trend(change)}" style="padding:0;border:0">${change >= 0 ? '▲' : '▼'} ${sign(change)}${change.toFixed(2)}%</span></span>`;
   }).join('');
-  $('ticker').innerHTML = html + html; // fasiləsiz sürüşmə üçün iki dəfə
+  $('ticker').innerHTML = html + html; 
 }
 
-// Valyuta və ya məbləğ dəyişəndə
 function render() {
   const from = $('from').value, to = $('to').value;
   for (const id of ['from', 'to'])
@@ -96,7 +94,7 @@ function renderList() {
     rows = log.map((l, i) => row(`${l.text} <br><small>${l.time}</small>`, `<button data-unlog="${i}" aria-label="Delete">✕</button>`));
     if (rows.length) rows.push('<button class="btn" data-clear>CLEAR ALL</button>');
   }
-  $('list').innerHTML = rows.join('') || '<small>Hələ heç nə yoxdur.</small>';
+  $('list').innerHTML = rows.join('') || '<small>Empty yet.</small>';
 }
 
 async function loadHistory() {
@@ -106,17 +104,16 @@ async function loadHistory() {
   $('graph').innerHTML = '<small>Loading…</small>';
   $('stats').innerHTML = $('last').textContent = '';
   try {
-    // 1D üçün bir neçə gün əvvəldən götürürük (həftəsonu boşluğu ola bilər)
     const params = { base: from, quotes: to, from: daysAgo(range === '1D' ? 6 : RANGES[range]) };
     if (range === '5Y') params.group = 'week';
     let data = from === to
       ? [{ date: daysAgo(1), rate: 1 }, { date: daysAgo(0), rate: 1 }]
       : await get(params);
-    if (id !== request) return; // köhnə cavabı nəzərə alma
+    if (id !== request) return;
     if (range === '1D') data = data.slice(-2);
     drawChart(data);
   } catch {
-    if (id === request) $('graph').innerHTML = '<small>Bu cütlük üçün tarixçə tapılmadı.</small>';
+    if (id === request) $('graph').innerHTML = '<small>History is not found for the currency exchange.</small>';
   }
 }
 
